@@ -189,68 +189,128 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         />
 
         {/* Hero Content Container */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 sm:py-24">
-          <div className="max-w-2xl space-y-4">
-            {/* Eyebrow: MINISTRY OF EARTH SCIENCES with Indian Tricolor Bar */}
-            <div>
-              <div className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-200">
-                MINISTRY OF EARTH SCIENCES (MoES) / IMD
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 sm:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              {/* Eyebrow: MINISTRY OF EARTH SCIENCES with Indian Tricolor Bar */}
+              <div>
+                <div className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-200">
+                  MINISTRY OF EARTH SCIENCES (MoES) / IMD
+                </div>
+                <div className="flex h-1.5 w-14 rounded overflow-hidden shadow-sm mt-1.5">
+                  <div className="w-1/3 bg-[#FF9933]" />
+                  <div className="w-1/3 bg-white" />
+                  <div className="w-1/3 bg-[#138808]" />
+                </div>
               </div>
-              <div className="flex h-1.5 w-14 rounded overflow-hidden shadow-sm mt-1.5">
-                <div className="w-1/3 bg-[#FF9933]" />
-                <div className="w-1/3 bg-white" />
-                <div className="w-1/3 bg-[#138808]" />
+
+              {/* Crisp Title (single balanced line on desktop, fits 390px mobile) */}
+              <h1 className="text-[1.95rem] sm:text-5xl lg:text-[3.5rem] font-black text-white tracking-tight leading-[1.08] drop-shadow-lg pt-1 break-words">
+                VarshaPurvanumanAI
+              </h1>
+
+              {/* Tagline / Subtitle */}
+              <h2 className="text-lg sm:text-2xl font-bold text-sky-100 tracking-tight drop-shadow max-w-xl">
+                Regime-Aware AI Post-Processing of Monsoon Rainfall Forecasts
+              </h2>
+
+              {/* Paragraph */}
+              <p className="text-sm sm:text-base text-slate-200/90 max-w-xl leading-relaxed drop-shadow-sm font-normal">
+                Calibrating NWP precipitation across 6 synoptic monsoon regimes and 763 Indian districts with Platt-scaled exceedance probabilities.
+              </p>
+
+              {/* CTA Buttons side by side */}
+              <div className="flex flex-wrap items-center gap-3 pt-3">
+                <button
+                  onClick={() => {
+                    if (!isLoggedIn && onLoginClick) {
+                      onLoginClick();
+                    } else {
+                      onNavigateToForecast();
+                    }
+                  }}
+                  className="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-lg shadow-sky-900/30 flex items-center gap-2 transition hover:scale-[1.02] cursor-pointer"
+                >
+                  <span>Enter Platform</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+
+                <a
+                  href="#how-it-works"
+                  onClick={(e) => handleScrollTo(e, 'how-it-works')}
+                  className="bg-slate-950/65 hover:bg-slate-950/85 text-white border border-white/20 font-medium px-5 py-2.5 rounded-xl text-sm shadow backdrop-blur-md flex items-center gap-2 transition cursor-pointer"
+                >
+                  <span>Explore How It Works</span>
+                  <ArrowDown className="h-4 w-4" />
+                </a>
+              </div>
+
+              {/* Bottom-left attribution */}
+              <div className="border-l-2 border-sky-400/70 pl-3 pt-1 mt-6">
+                <div className="text-xs sm:text-sm text-slate-200 font-medium">
+                  Developed by <span className="text-sky-300 font-semibold">The Steel Bytes 800</span>
+                </div>
+                <div className="text-[11px] text-slate-300/80 font-mono mt-0.5">
+                  Smart India Hackathon 2026 • SIH26080
+                </div>
               </div>
             </div>
 
-            {/* Giant Title */}
-            <h1 className="text-[2.1rem] sm:text-5xl lg:text-7xl font-black text-white tracking-tight leading-[1.08] sm:leading-none drop-shadow-lg pt-1 break-words">
-              VarshaPurvanumanAI
-            </h1>
+            {/* Right Column: Frosted Verified Benchmark Card (keeps mountain background vivid) */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-slate-950/65 backdrop-blur-xl border border-white/15 p-5 sm:p-6 shadow-2xl text-white space-y-4">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-sky-300">
+                      Held-Out Verification · JJAS
+                    </div>
+                    <div className="text-sm font-bold text-white mt-0.5">
+                      Post-Processing Benchmark
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                    14,256 Samples
+                  </span>
+                </div>
 
-            {/* Tagline / Subtitle */}
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight drop-shadow">
-              Regime-Aware AI Post-Processing of Monsoon Rainfall Forecasts
-            </h2>
-
-            {/* Paragraph */}
-            <p className="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed drop-shadow-sm font-normal">
-              Smarter meteorological post-processing for safer and more accurate monsoon rainfall prediction.
-            </p>
-
-            {/* CTA Buttons side by side matching reference */}
-            <div className="flex flex-wrap items-center gap-3 pt-3">
-              <button
-                onClick={() => {
-                  if (!isLoggedIn && onLoginClick) {
-                    onLoginClick();
-                  } else {
-                    onNavigateToForecast();
-                  }
-                }}
-                className="bg-blue-600 hover:bg-blue-500 text-white font-medium px-5 py-2.5 rounded-lg text-sm shadow-md shadow-blue-600/30 flex items-center gap-2 transition hover:scale-[1.02] cursor-pointer"
-              >
-                <span>Enter Platform</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-
-              <a
-                href="#how-it-works"
-                onClick={(e) => handleScrollTo(e, 'how-it-works')}
-                className="bg-slate-900/70 hover:bg-slate-900/90 text-white border border-slate-700/80 font-medium px-5 py-2.5 rounded-lg text-sm shadow backdrop-blur-sm flex items-center gap-2 transition cursor-pointer"
-              >
-                <span>Explore How It Works</span>
-                <ArrowDown className="h-4 w-4" />
-              </a>
-            </div>
-
-            {/* Bottom-left attribution with vertical border matching reference */}
-            <div className="border-l-2 border-slate-500/80 pl-3 pt-1 mt-6">
-              <div className="text-xs sm:text-sm text-slate-300 font-medium">
-                Developed by <span className="text-blue-400 font-semibold">The Steel Bytes 800</span>
-              </div>
-              <div className="text-[11px] text-slate-400 font-mono mt-0.5">
-                Smart India Hackathon 2026 • SIH26080
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                    <div className="text-[11px] text-slate-300">Gridded RMSE Cut</div>
+                    <div className="font-mono text-2xl font-bold text-emerald-300 mt-1 tabular-nums">
+                      -22.3%
+                    </div>
+                    <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      9.03 vs 11.62 mm
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                    <div className="text-[11px] text-slate-300">Mean Bias Cut</div>
+                    <div className="font-mono text-2xl font-bold text-sky-300 mt-1 tabular-nums">
+                      -64.8%
+                    </div>
+                    <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      -1.05 vs +2.98 mm
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                    <div className="text-[11px] text-slate-300">Regime Classifier</div>
+                    <div className="font-mono text-2xl font-bold text-white mt-1 tabular-nums">
+                      93.55%
+                    </div>
+                    <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      6 synoptic regimes
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                    <div className="text-[11px] text-slate-300">District Coverage</div>
+                    <div className="font-mono text-2xl font-bold text-white mt-1 tabular-nums">
+                      763
+                    </div>
+                    <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      40 States &amp; UTs
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -348,6 +408,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             onSelectCity={(districtId) => {
               if (isLoggedIn) {
                 onNavigateToForecast(districtId);
+              } else if (onLoginClick) {
+                onLoginClick();
               }
             }}
             isDarkMode={isDarkMode}
@@ -532,8 +594,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </p>
         </div>
 
-        {/* 6 Teammate Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        {/* 6 Teammate Cards Grid (balanced 3x2) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
           {TEAM_MEMBERS.map((member, idx) => (
             <div
               key={idx}
