@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useWeather } from '../../context/WeatherContext';
 import { SynopticRegime } from '../../types/api';
 import { WeatherVisualCondition, resolveWeatherVisualState } from '../../utils/weatherVisualState';
@@ -941,7 +941,7 @@ export const LiveWeatherBackground: React.FC<LiveWeatherBackgroundProps> = ({
           continue;
         }
 
-        ctx.fillStyle = sp.color.replace(/[\d\.]+\)$/, `${Math.max(0, sp.opacity)})`);
+        ctx.fillStyle = sp.color.replace(/[\d.]+\)$/, `${Math.max(0, sp.opacity)})`);
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, sp.radius, 0, Math.PI * 2);
         ctx.fill();
@@ -961,7 +961,7 @@ export const LiveWeatherBackground: React.FC<LiveWeatherBackgroundProps> = ({
           continue;
         }
 
-        ctx.strokeStyle = ripple.color.replace(/[\d\.]+\)$/, `${Math.max(0, ripple.opacity)})`);
+        ctx.strokeStyle = ripple.color.replace(/[\d.]+\)$/, `${Math.max(0, ripple.opacity)})`);
         ctx.lineWidth = isDarkMode ? 1.3 : 1.7;
         ctx.beginPath();
         ctx.ellipse(ripple.x, ripple.y, ripple.radius * 1.6, ripple.radius * 0.7, 0, 0, Math.PI * 2);

@@ -832,7 +832,7 @@ export const WeatherProvider: React.FC<{ children: ReactNode }> = ({ children })
     conditionLabel: stationOverride.conditionLabel ?? baseTelemetry.conditionLabel,
     sourceProvenance: stationOverride.sourceProvenance ?? baseTelemetry.sourceProvenance,
     lastUpdatedIso: stationOverride.lastUpdatedIso ?? baseTelemetry.lastUpdatedIso,
-  }), [stationOverride, baseTelemetry, intensityMultiplier, lightningEnabled]);
+  }), [stationOverride, baseTelemetry, intensity, intensityMultiplier, lightningEnabled]);
 
   const contextValue = useMemo(() => ({
     enabled,

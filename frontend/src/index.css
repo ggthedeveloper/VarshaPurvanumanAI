@@ -7,6 +7,8 @@
 @layer base {
   html {
     color-scheme: light;
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
   html.dark {
     color-scheme: dark;
@@ -16,6 +18,11 @@
   }
   .dark body {
     @apply bg-slate-950 text-slate-100;
+  }
+  .font-mono,
+  .tabular-nums {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
   }
 }
 

@@ -313,7 +313,7 @@ export const NationalCitiesWeatherGrid: React.FC<NationalCitiesWeatherGridProps>
   };
 
   return (
-    <section className="space-y-4">
+    <section className="rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 p-6 sm:p-10 shadow-sm space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
         <div>
@@ -397,10 +397,16 @@ export const NationalCitiesWeatherGrid: React.FC<NationalCitiesWeatherGridProps>
                   </span>
                 </div>
 
-                <div className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-slate-900/80 border border-white/20 text-[10px] font-mono font-bold text-emerald-300 backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping inline-block mr-0.5" />
-                  <span>LIVE</span>
-                </div>
+                {city.isLive ? (
+                  <div className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-slate-900/80 border border-white/20 text-[10px] font-mono font-bold text-emerald-300 backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping inline-block mr-0.5" />
+                    <span>LIVE</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-slate-900/80 border border-amber-400/30 text-[10px] font-mono font-bold text-amber-300 backdrop-blur-md">
+                    <span>BASELINE</span>
+                  </div>
+                )}
               </div>
 
               {/* Middle: Temperature & Weather Condition */}

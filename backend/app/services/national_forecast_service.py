@@ -5,7 +5,7 @@ grid-level retrieval, and transparent data availability determination.
 Strictly guarantees zero synthetic meteorological fabrication.
 """
 from typing import Dict, Any, List, Optional, Tuple
-from datetime import datetime
+from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
@@ -65,7 +65,7 @@ class NationalForecastService:
         states = self.boundary_provider.get_all_states()
         state_summaries = []
 
-        now_iso = datetime.utcnow().isoformat() + "Z"
+        now_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
         date_str = target_date or "2024-06-07"
 
         total_supported_districts = len(self.boundary_provider.get_all_districts())
@@ -176,7 +176,7 @@ class NationalForecastService:
         return {
             "state": state_name,
             "state_name": state_name,
-            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
             "district_count": len(district_items),
             "data_status": "HISTORICAL_BENCHMARK" if is_maharashtra else "DATA_UNAVAILABLE",
             "districts": district_items,

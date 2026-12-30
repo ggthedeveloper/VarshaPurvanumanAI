@@ -177,15 +177,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* 1. Full-Bleed Hero Section with Clear Green Mountain Background and Live Weather Effects */}
       <section
         id="hero"
-        className="relative overflow-hidden w-full min-h-[560px] sm:min-h-[640px] lg:min-h-[680px] flex items-center border-b border-slate-800/80 transition-all duration-300 z-10"
+        className="relative overflow-hidden w-full min-h-[calc(100dvh-4rem)] flex items-center border-b border-slate-800/80 transition-all duration-300 z-10"
       >
 
         {/* Subtle cool atmospheric vignette on the left for maximum text contrast, keeping the mountains 100% visible and vivid */}
         <div
-          className="absolute inset-0 pointer-events-none bg-gradient-to-r from-slate-950/85 via-slate-950/40 to-transparent"
+          className="absolute inset-0 pointer-events-none bg-gradient-to-r from-slate-950/85 via-slate-950/45 to-transparent"
         />
         <div
-          className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#070e1d] via-transparent to-transparent"
+          className="absolute inset-0 pointer-events-none bg-gradient-to-t from-slate-50 via-transparent to-transparent dark:from-[#070e1d]"
         />
 
         {/* Hero Content Container */}
@@ -204,7 +204,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
 
             {/* Giant Title */}
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-none drop-shadow-lg pt-1">
+            <h1 className="text-[2.1rem] sm:text-5xl lg:text-7xl font-black text-white tracking-tight leading-[1.08] sm:leading-none drop-shadow-lg pt-1 break-words">
               VarshaPurvanumanAI
             </h1>
 

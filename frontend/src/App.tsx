@@ -632,32 +632,20 @@ const AppContent: React.FC = () => {
 
         {/* Guest Header with visible light and dark mode effects */}
         <header
-          className={`sticky top-0 z-40 backdrop-blur-md border-b px-4 sm:px-8 py-3.5 flex items-center justify-between transition-colors duration-200 ${
-            isDarkMode
-              ? 'bg-[#070e1d]/90 border-slate-800/80 text-white'
-              : 'bg-white/95 border-slate-200/90 text-slate-900 shadow-xs'
-          }`}
+          className="sticky top-0 z-40 backdrop-blur-md border-b px-4 sm:px-8 py-3.5 flex items-center justify-between transition-colors duration-200 bg-white/95 border-slate-200/90 text-slate-900 shadow-xs dark:bg-[#070e1d]/95 dark:border-slate-800/80 dark:text-white"
         >
           {/* Left Brand Badge */}
           <div className="flex items-center space-x-3">
             <div className="h-9 w-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-600/30">
               <CloudRain className="h-5 w-5" />
             </div>
-            <span
-              className={`font-extrabold text-base sm:text-lg tracking-tight transition-colors ${
-                isDarkMode ? 'text-white' : 'text-slate-900'
-              }`}
-            >
+            <span className="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
               VarshaPurvanumanAI
             </span>
           </div>
 
           {/* Center Navigation Links */}
-          <nav
-            className={`hidden md:flex items-center space-x-7 text-sm font-medium transition-colors ${
-              isDarkMode ? 'text-slate-300' : 'text-slate-600'
-            }`}
-          >
+          <nav className="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-600 dark:text-slate-200">
             <a
               href="#about"
               onClick={(e) => {
@@ -665,9 +653,7 @@ const AppContent: React.FC = () => {
                 const el = document.getElementById('about');
                 if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className={`transition-colors cursor-pointer ${
-                isDarkMode ? 'hover:text-white' : 'hover:text-blue-600'
-              }`}
+              className="transition-colors cursor-pointer hover:text-blue-600 dark:hover:text-white"
             >
               About
             </a>
@@ -678,9 +664,7 @@ const AppContent: React.FC = () => {
                 const el = document.getElementById('how-it-works');
                 if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className={`transition-colors cursor-pointer ${
-                isDarkMode ? 'hover:text-white' : 'hover:text-blue-600'
-              }`}
+              className="transition-colors cursor-pointer hover:text-blue-600 dark:hover:text-white"
             >
               How It Works
             </a>
@@ -691,9 +675,7 @@ const AppContent: React.FC = () => {
                 const el = document.getElementById('stations');
                 if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className={`transition-colors cursor-pointer ${
-                isDarkMode ? 'hover:text-white' : 'hover:text-blue-600'
-              }`}
+              className="transition-colors cursor-pointer hover:text-blue-600 dark:hover:text-white"
             >
               Stations
             </a>
@@ -704,9 +686,7 @@ const AppContent: React.FC = () => {
                 const el = document.getElementById('team');
                 if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className={`transition-colors cursor-pointer ${
-                isDarkMode ? 'hover:text-white' : 'hover:text-blue-600'
-              }`}
+              className="transition-colors cursor-pointer hover:text-blue-600 dark:hover:text-white"
             >
               Team
             </a>
